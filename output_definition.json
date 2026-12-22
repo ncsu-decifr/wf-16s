@@ -136,6 +136,22 @@
       "optional": true,
       "type": "per-sample"
     },
+    "classified-fastq": {
+        "filepath": "classified/{{ alias }}.classified.fq.gz",
+        "title": "Classified FASTQ",
+        "description": "Reads with nonzero classified taxids after the classifier filters.",
+        "mime-type": "application/gzip",
+        "optional": true,
+        "type": "per-sample"
+    },
+    "classified-summary": {
+        "filepath": "classified_reports/classified_summary.tsv",
+        "title": "Classified read export summary",
+        "description": "Counts of screened, classified, unclassified and exported reads by sample.",
+        "mime-type": "text/tab-separated-values",
+        "optional": true,
+        "type": "aggregated"
+    },
     "unclassified-fastq": {
       "filepath": "unclassified/{{ alias }}.unclassified.fq.gz",
       "title": "Unclassified FASTQ.",

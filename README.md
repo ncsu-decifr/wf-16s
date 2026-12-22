@@ -209,6 +209,7 @@ input_reads.fastq   ─── input_directory  ─── input_directory
 | igv | boolean | Enable IGV visualisation in the EPI2ME Desktop Application by creating the required files. This will cause the workflow to emit the BAM files as well. If using a custom reference, this must be a FASTA file and not a minimap2 MMI format index. |  | False |
 | include_read_assignments | boolean | A per-sample TSV file that indicates the taxonomy assigned to each sequence. These will only be output on completion of the workflow. |  | False |
 | output_unclassified | boolean | Output a FASTQ of the unclassified reads. |  | False |
+| output_classified | boolean | Export classified FASTQ per sample using final nonzero-taxid assignments after filtering, with read count summaries. |  | False |
 
 
 ### Advanced Options

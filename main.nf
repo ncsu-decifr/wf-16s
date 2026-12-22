@@ -6,9 +6,10 @@ nextflow.enable.dsl = 2
 include { fastq_ingress; xam_ingress } from './lib/ingress'
 include { getParams } from './lib/common'
 include { run_common } from './wf-metagenomics/subworkflows/common_pipeline'
-include { minimap_pipeline } from './wf-metagenomics/subworkflows/minimap_pipeline'
+include { decifr_minimap_pipeline as minimap_pipeline } from './subworkflows/decifr_minimap_pipeline'
 // standard kraken2
-include { kraken_pipeline } from './wf-metagenomics/subworkflows/kraken_pipeline'
+include { decifr_kraken_pipeline as kraken_pipeline } from './subworkflows/decifr_kraken_pipeline'
+include { exportClassifiedReads; summarizeClassifiedReads } from './modules/local/classified_export'
 
 // databases
 include { prepare_databases } from "./wf-metagenomics/modules/local/databases.nf"
@@ -194,6 +195,22 @@ workflow {
             databases.bracken_length,
             databases.taxonomic_rank,
         )
+    }
+
+    // Export reads from the same quality-filtered (and host-depleted, if used)
+    // input consumed by the classifier, joined to its final assignments.
+    if (params.output_classified) {
+        classified_export_inputs = samples
+            .map { meta, seqs, stats -> tuple(meta.alias, seqs) }
+            .join(
+                results.classified_assignments.map { meta, assignment -> tuple(meta.alias, assignment) },
+                failOnDuplicate: true, failOnMismatch: true
+            )
+        classified_export = exportClassifiedReads(
+            classified_export_inputs,
+            Channel.value(file("${projectDir}/decifr_bin/export_classified.py", checkIfExists: true))
+        )
+        summarizeClassifiedReads(classified_export.summary.collect())
     }
 
     // Use initial reads stats (after fastcat) QC,

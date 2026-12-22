@@ -316,6 +316,12 @@
                     "title": "Include Kraken2/Minimap2 taxonomy per read.",
                     "description": "A per-sample TSV file that indicates the taxonomy assigned to each sequence. These will only be output on completion of the workflow."
                 },
+                "output_classified": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Output classified reads.",
+                    "description": "Export compressed FASTQ for each sample using final read assignments and nonzero taxids after classifier filtering. Also produces a read count summary."
+                },
                 "output_unclassified": {
                     "type": "boolean",
                     "default": false,
